@@ -69,6 +69,9 @@ describe("TarefaForm", () => {
     fireEvent.change(screen.getByLabelText("Recorrência"), {
       target: { value: "NENHUMA" },
     });
+    fireEvent.change(screen.getByLabelText("Data de Início"), {
+      target: { value: "2026-12-07" },
+    });
     fireEvent.click(screen.getByText("Salvar"));
     await waitFor(() => {
       expect(onSalvar).toHaveBeenCalledWith(
@@ -79,6 +82,7 @@ describe("TarefaForm", () => {
           categoriaId: "1",
           tipo: "TAREFA",
           recorrencia: "NENHUMA",
+          dataInicio: "2026-12-07",
         }),
       );
     });
@@ -110,6 +114,10 @@ describe("TarefaForm", () => {
 
     fireEvent.change(screen.getByLabelText("Recorrência"), {
       target: { value: "NENHUMA" },
+    });
+
+    fireEvent.change(screen.getByLabelText("Data de Início"), {
+      target: { value: "2026-12-07" },
     });
 
     fireEvent.click(screen.getByText("Salvar"));
@@ -145,6 +153,10 @@ describe("TarefaForm", () => {
 
     fireEvent.change(screen.getByLabelText("Recorrência"), {
       target: { value: "NENHUMA" },
+    });
+
+    fireEvent.change(screen.getByLabelText("Data de Início"), {
+      target: { value: "2026-12-07" },
     });
 
     fireEvent.click(screen.getByText("Salvar"));

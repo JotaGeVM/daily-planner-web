@@ -7,7 +7,7 @@ describe("TarefaCard", () => {
     return render(
       <TarefaCard
         tarefa={tarefaFake}
-        ocorrenciaHoje={null}
+        ocorrenciasHoje={[]}
         onCriarOcorrencia={vi.fn()}
         onDeletarOcorrencia={vi.fn()}
         onDeletar={vi.fn()}
@@ -22,22 +22,22 @@ describe("TarefaCard", () => {
     expect(screen.getByText("Saúde")).toBeInTheDocument();
   });
   it("checkbox fica desmarcado quando não há ocorrência hoje", () => {
-    renderizar({ ocorrenciaHoje: null });
+    renderizar({ ocorrenciasHoje: [] });
     expect(screen.getByRole("checkbox")).not.toBeChecked();
   });
   it("checkbox fica marcado quando existe ocorrência hoje", () => {
-    renderizar({ ocorrenciaHoje: { id: 5 } });
+    renderizar({ ocorrenciasHoje: [{ id: 5 }] });
     expect(screen.getByRole("checkbox")).toBeChecked();
   });
   it("chama onCriarOcorrencia ao marcar o checkbox (sem ocorrência hoje)", () => {
     const onCriarOcorrencia = vi.fn();
-    renderizar({ ocorrenciaHoje: null, onCriarOcorrencia });
+    renderizar({ ocorrenciasHoje: [], onCriarOcorrencia });
     fireEvent.click(screen.getByRole("checkbox"));
     expect(onCriarOcorrencia).toHaveBeenCalledWith(1);
   });
   it("chama onDeletarOcorrencia ao desmarcar o checkbox (com ocorrência hoje)", () => {
     const onDeletarOcorrencia = vi.fn();
-    renderizar({ ocorrenciaHoje: { id: 5 }, onDeletarOcorrencia });
+    renderizar({ ocorrenciasHoje: [{ id: 5 }], onDeletarOcorrencia });
     fireEvent.click(screen.getByRole("checkbox"));
     expect(onDeletarOcorrencia).toHaveBeenCalledWith(5);
   });
@@ -54,13 +54,13 @@ describe("TarefaCard", () => {
     expect(onDeletar).toHaveBeenCalledWith(1);
   });
   it("aplica texto riscado no nome quando concluída hoje", () => {
-    renderizar({ ocorrenciaHoje: { id: 5 } });
+    renderizar({ ocorrenciasHoje: [{ id: 5 }] });
     expect(screen.getByText("Academia")).toHaveStyle({
       textDecoration: "line-through",
     });
   });
   it("não aplica texto riscado quando não concluída hoje", () => {
-    renderizar({ ocorrenciaHoje: null });
+    renderizar({ ocorrenciasHoje: [] });
     expect(screen.getByText("Academia")).toHaveStyle({
       textDecoration: "none",
     });
