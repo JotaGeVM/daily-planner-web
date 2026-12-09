@@ -119,7 +119,6 @@ function TarefaForm({ tarefa, onSalvar, onCancelar }) {
           <span className="erro-campo">{erros.categoriaId}</span>
         )}
       </label>
-      <label></label>
       <label>
         Tipo
         <select name="tipo" value={formData.tipo} onChange={handleChange}>

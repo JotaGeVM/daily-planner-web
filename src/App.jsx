@@ -14,6 +14,7 @@ import {
 import AuthForm from "./features/auth/components/AuthForm";
 import TarefasPage from "./pages/TarefasPage";
 import { getToken, setToken, clearToken } from "./shared/auth/authStorage";
+import { EVENTO_SESSAO_EXPIRADA } from "./shared/api/client";
 import "./shared/styles/global.css";
 import NavBar from "./shared/components/NavBar";
 import SemanaPage from "./pages/SemanaPage";
@@ -51,11 +52,16 @@ function App() {
       .catch((erro) => {
         console.error("Erro ao buscar tarefas:", erro);
         setCarregandoTarefas(false);
-        if (erro.status === 401 || erro.status === 403) {
-          handleLogout();
-        }
       });
   }, [autenticado]);
+
+  // client.js dispara esse evento em qualquer 401, de qualquer chamada à API,
+  // então o logout fica centralizado aqui em vez de repetido em cada .catch.
+  useEffect(() => {
+    window.addEventListener(EVENTO_SESSAO_EXPIRADA, handleLogout);
+    return () =>
+      window.removeEventListener(EVENTO_SESSAO_EXPIRADA, handleLogout);
+  }, []);
 
   useEffect(() => {
     if (!autenticado) return;

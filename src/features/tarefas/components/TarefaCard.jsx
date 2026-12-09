@@ -28,6 +28,7 @@ function TarefaCard({
               type="checkbox"
               checked={false}
               onChange={() => onCriarOcorrencia(tarefa.id)}
+              aria-label={`Registrar ocorrência de ${tarefa.nome}`}
             />
             <h3
               className="tarefa-nome-clicavel"
@@ -76,6 +77,7 @@ function TarefaCard({
           type="checkbox"
           checked={concluidaHoje}
           onChange={handleChangeCheckbox}
+          aria-label={`Marcar ${tarefa.nome} como concluída hoje`}
         />
         <h3
           className="tarefa-nome-clicavel"

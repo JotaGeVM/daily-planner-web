@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { apiClient } from "./client";
+import { apiClient, EVENTO_SESSAO_EXPIRADA } from "./client";
+import { setToken, getToken } from "../auth/authStorage";
 describe("apiClient", () => {
   beforeEach(() => {
     globalThis.fetch = vi.fn();
@@ -65,5 +66,22 @@ describe("apiClient", () => {
     ).rejects.toMatchObject({
       camposInvalidos: { nome: "não deve estar em branco" },
     });
+  });
+
+  it("em 401, limpa o token e dispara o evento de sessão expirada", async () => {
+    setToken("token-antigo");
+    globalThis.fetch.mockResolvedValue({
+      ok: false,
+      status: 401,
+      json: async () => ({ mensagem: "Token expirado" }),
+    });
+    const ouvinte = vi.fn();
+    window.addEventListener(EVENTO_SESSAO_EXPIRADA, ouvinte);
+
+    await expect(apiClient("/tarefas")).rejects.toMatchObject({ status: 401 });
+
+    expect(getToken()).toBeNull();
+    expect(ouvinte).toHaveBeenCalledTimes(1);
+    window.removeEventListener(EVENTO_SESSAO_EXPIRADA, ouvinte);
   });
 });

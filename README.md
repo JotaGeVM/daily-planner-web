@@ -53,7 +53,7 @@ Aplicação em produção: `https://daily-planner-web-sandy.vercel.app`
 - **Checkbox de conclusão diária**: marcar uma tarefa como feita hoje cria automaticamente um registro de ocorrência; desmarcar remove o registro.
 - **Painel de detalhes da tarefa**, com histórico de todas as conclusões passadas (data e hora) e atalho para edição.
 - **Painel de detalhes da categoria**, listando as tarefas vinculadas a ela, com navegação direta para os detalhes de qualquer uma.
-- **Gesto de deslizar para deletar** (estilo Todoist/Gmail), em tarefas, categorias e registros de conclusão.
+- **Gesto de deslizar para deletar** (estilo Todoist/Gmail), em tarefas, categorias e registros de conclusão, com alternativa de teclado (o botão "Deletar" é focável por Tab, sem precisar do gesto).
 - Cor de identificação por categoria, refletida dinamicamente nos cards de tarefas e categorias.
 
 ### 🎨 Interface
@@ -62,6 +62,7 @@ Aplicação em produção: `https://daily-planner-web-sandy.vercel.app`
 - **Validação de formulários** com mensagens de erro customizadas por campo, incluindo erros retornados pelo backend (nome duplicado, campos obrigatórios).
 - **Layout responsivo**, com listas em coluna única em telas pequenas e em grade em telas maiores.
 - Bloqueio de seleção de texto nos cards de tarefa e ocorrência, para não atrapalhar o gesto de deslizar.
+- **Acessibilidade básica**: labels reais associadas a todo campo de formulário, foco visível preservado em todos os elementos interativos e contraste de cor conferido contra WCAG AA.
 
 ---
 
@@ -128,8 +129,8 @@ A aplicação estará disponível em `http://localhost:5173`.
 
 - Suporte a padrões de recorrência mais flexíveis (RRULE), acompanhando a evolução do backend.
 - Migração para TypeScript.
-- Testes automatizados (Vitest + Testing Library).
-- Melhorias de acessibilidade (ARIA, gerenciamento de foco em modais).
+- Mais acessibilidade: nome/ocorrência clicáveis (`<h3>`/`<span>` com `onClick`) em `TarefaCard`/`CategoriaCard` ainda não são alcançáveis por teclado.
+- Conferir o contrato real da API (Swagger do `daily-planner-api`) campo a campo, numa rodada futura.
 
 ---
 

@@ -57,6 +57,20 @@ describe("SwipeToDelete", () => {
     fireEvent.pointerUp(conteudo);
     expect(conteudo.style.transform).toBe("translateX(0px)");
   });
+  it("permite deletar via teclado: o botão Deletar é focável sem precisar arrastar", () => {
+    const onDeletar = vi.fn();
+    render(
+      <SwipeToDelete onDeletar={onDeletar}>
+        <p>Item</p>
+      </SwipeToDelete>,
+    );
+    const botao = screen.getByText("Deletar");
+    botao.focus();
+    expect(document.activeElement).toBe(botao);
+    fireEvent.keyDown(botao, { key: "Enter" });
+    fireEvent.click(botao);
+    expect(onDeletar).toHaveBeenCalledTimes(1);
+  });
   it("fecha ao clicar fora do container depois de estar aberto", () => {
     render(
       <div>

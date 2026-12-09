@@ -1,6 +1,7 @@
-import { getToken } from "../auth/authStorage";
+import { getToken, clearToken } from "../auth/authStorage";
 
 const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
+export const EVENTO_SESSAO_EXPIRADA = "auth:sessao-expirada";
 
 class ApiError extends Error {
   constructor(message, camposInvalidos = null, status = null) {
@@ -22,6 +23,11 @@ export async function apiClient(endpoint, options = {}) {
     ...options,
     headers,
   });
+  if (response.status === 401) {
+    clearToken();
+    window.dispatchEvent(new Event(EVENTO_SESSAO_EXPIRADA));
+    throw new ApiError("Sessão expirada. Faça login novamente.", null, 401);
+  }
   if (!response.ok) {
     let mensagem = `Erro ${response.status}: ${response.statusText}`;
     let camposInvalidos = null;
